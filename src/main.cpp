@@ -1,7 +1,7 @@
 // main.cpp
 // Purpose: Program entry point. Coordinates file loading and runs the menu.
-//          Builds the Milestone 1 menu by default, or the Final menu when
-//          compiled with -DFINAL_MENU.
+//          Builds the Final menu by default, or the Milestone 1 menu when
+//          compiled with -DMILESTONE1_MENU.
 // Author:  Sushil Gautam, Anish Dahal, Vijay Ram Sanvi Bhaskarla
 #include <cstddef>
 #include <iostream>
@@ -192,7 +192,7 @@ void viewPreorder(Campus& campus) {
     printSequence(campus.departments.preorder());
 }
 
-#ifdef FINAL_MENU
+#ifndef MILESTONE1_MENU
 // Menu action: display the postorder sequence.
 void viewPostorder(Campus& campus) {
     printSequence(campus.departments.postorder());
@@ -231,7 +231,7 @@ void addItem(std::vector<MenuItem>& menu, const std::string& label,
 // Builds the options in the numbering required by Section 6.9.
 std::vector<MenuItem> buildMenu() {
     std::vector<MenuItem> menu;
-#ifndef FINAL_MENU
+#ifdef MILESTONE1_MENU
     addItem(menu, "View all facilities", viewFacilities);
     addItem(menu, "Search facility by ID", searchFacilityById);
     addItem(menu, "View campus graph", viewGraph);

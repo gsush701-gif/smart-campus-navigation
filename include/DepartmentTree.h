@@ -59,7 +59,8 @@ public:
     // Returns department names one depth at a time, using a queue.
     std::vector<std::string> levelOrder() const;
 
-    // Displays total departments, leaves and height.
+    // Displays total departments, leaves, height and the largest number of
+    // direct children any one department has.
     void printStatistics() const;
 
 private:
@@ -88,10 +89,11 @@ private:
     // Appends the subtree's names in postorder.
     static void collectPostorder(const DepartmentNode* node, std::vector<std::string>& names);
 
-    // Adds the subtree to the running total, leaf count and height.
+    // Adds the subtree to the running total, leaf count, height and maximum
+    // number of children.
     static void gatherStatistics(const DepartmentNode* node, std::size_t depth,
                                  std::size_t& total, std::size_t& leaves,
-                                 std::size_t& height);
+                                 std::size_t& height, std::size_t& maxChildren);
 
     DepartmentNode* root_;
 };

@@ -13,24 +13,24 @@ TEAM
     Sushil Gautam, Anish Dahal, Vijay Ram Sanvi Bhaskarla
 
 BUILD (run from the project root)
-Milestone 1 menu (default):
+Final menu (default):
     g++ -std=c++11 -Wall -Wextra -pedantic -Iinclude src/*.cpp -o campus
 
-Final menu:
-    g++ -std=c++11 -Wall -Wextra -pedantic -Iinclude -DFINAL_MENU src/*.cpp -o campus
+Milestone 1 menu:
+    g++ -std=c++11 -Wall -Wextra -pedantic -Iinclude -DMILESTONE1_MENU src/*.cpp -o campus
 
-A Makefile is also provided: "make" builds the Milestone 1 menu, "make final"
-builds the Final menu, and "make clean" removes the executable.
+A Makefile is also provided: "make" builds the Final menu, "make m1" builds
+the Milestone 1 menu, and "make clean" removes the executable.
 
 RUN (from the project root)
     ./campus                     loads the files in data/
     ./campus testdata/collision  loads the files in another data directory
 
 TEST
-Build the Milestone 1 menu as above, then run the [M1] tests:
+Build the Final menu as above, then run every Section 10 test:
     bash testdata/run_tests.sh
-For the Final menu, build with -DFINAL_MENU and run every test:
-    MODE=final bash testdata/run_tests.sh
+For the Milestone 1 menu, build with -DMILESTONE1_MENU and run the [M1] tests:
+    MODE=m1 bash testdata/run_tests.sh
 The script rewrites test_results.txt from the program's real output, and adds
 a Valgrind memory check if Valgrind is installed.
 

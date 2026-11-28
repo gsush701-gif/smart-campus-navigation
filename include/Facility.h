@@ -35,7 +35,8 @@ public:
     // Normalizes the entered ID and looks it up in the hash table.
     void searchById(const std::string& input) const;
 
-    // Displays exact name matches, ignoring case, in file order.
+    // Displays facilities whose name contains the entered text (a complete or
+    // partial name), ignoring case, in file order.
     void searchByName(const std::string& name) const;
 
     // Displays exact category matches, ignoring case, in file order.

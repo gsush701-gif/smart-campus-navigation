@@ -75,18 +75,21 @@ void FacilityDatabase::searchById(const std::string& input) const {
     printFacility(facilities_[index]);
 }
 
-// Scans the records for complete name matches.
+// Scans the records for names that contain the entered text, ignoring case.
+// A complete name is one such match, so exact searches still find every
+// facility with that name, and internal spaces must still match exactly.
 void FacilityDatabase::searchByName(const std::string& name) const {
-    const std::string target = trim(name);
+    const std::string target = toLowerAscii(trim(name));
     std::size_t matches = 0;
     for (std::size_t i = 0; i < facilities_.size(); ++i) {
-        if (equalsIgnoreCase(facilities_[i].name, target)) {
+        if (toLowerAscii(facilities_[i].name).find(target) != std::string::npos) {
             printFacility(facilities_[i]);
             ++matches;
         }
     }
     if (matches == 0) {
-        std::cout << "No facilities found with name \"" << target << "\".\n";
+        std::cout << "No facilities found with a name containing \"" << trim(name)
+                  << "\".\n";
     }
     std::cout << "Matches: " << matches << '\n';
 }

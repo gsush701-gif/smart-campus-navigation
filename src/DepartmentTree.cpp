@@ -181,22 +181,25 @@ std::vector<std::string> DepartmentTree::levelOrder() const {
 void DepartmentTree::printStatistics() const {
     if (root_ == NULL) {
         std::cout << "No departments are loaded.\n"
-                  << "Total departments: 0\nLeaf departments: 0\nTree height: N/A\n";
+                  << "Total departments: 0\nLeaf departments: 0\nTree height: N/A\n"
+                  << "Maximum children: 0\n";
         return;
     }
     std::size_t total = 0;
     std::size_t leaves = 0;
     std::size_t height = 0;
-    gatherStatistics(root_, 0, total, leaves, height);
+    std::size_t maxChildren = 0;
+    gatherStatistics(root_, 0, total, leaves, height, maxChildren);
     std::cout << "Total departments: " << total << '\n';
     std::cout << "Leaf departments: " << leaves << '\n';
     std::cout << "Tree height: " << height << '\n';
+    std::cout << "Maximum children: " << maxChildren << '\n';
 }
 
 // Updates the running totals for a node and all of its descendants.
 void DepartmentTree::gatherStatistics(const DepartmentNode* node, std::size_t depth,
                                       std::size_t& total, std::size_t& leaves,
-                                      std::size_t& height) {
+                                      std::size_t& height, std::size_t& maxChildren) {
     ++total;
     if (node->children.empty()) {
         ++leaves;
@@ -204,7 +207,10 @@ void DepartmentTree::gatherStatistics(const DepartmentNode* node, std::size_t de
     if (depth > height) {
         height = depth;
     }
+    if (node->children.size() > maxChildren) {
+        maxChildren = node->children.size();
+    }
     for (std::size_t i = 0; i < node->children.size(); ++i) {
-        gatherStatistics(node->children[i], depth + 1, total, leaves, height);
+        gatherStatistics(node->children[i], depth + 1, total, leaves, height, maxChildren);
     }
 }

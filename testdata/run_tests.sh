@@ -4,19 +4,19 @@
 #          test_results.txt from the program's real output.
 # Author:  Sushil Gautam, Anish Dahal, Vijay Ram Sanvi Bhaskarla
 #
-# Run from the project root:
+# Run from the project root, for the Final menu and every test:
 #   g++ -std=c++11 -Iinclude src/*.cpp -o campus
 #   bash testdata/run_tests.sh
-# Or, for the Final menu and every test:
-#   g++ -std=c++11 -Iinclude -DFINAL_MENU src/*.cpp -o campus
-#   MODE=final bash testdata/run_tests.sh
+# Or, for the Milestone 1 menu and the [M1] tests only:
+#   g++ -std=c++11 -Iinclude -DMILESTONE1_MENU src/*.cpp -o campus
+#   MODE=m1 bash testdata/run_tests.sh
 #
-# Test inputs below are written with the Final menu numbers. In the default
-# m1 mode, Final-only tests are skipped and menu numbers are translated to the
+# Test inputs below are written with the Final menu numbers. In m1 mode,
+# Final-only tests are skipped and menu numbers are translated to the
 # Milestone 1 numbering.
 
 CAMPUS=${CAMPUS:-./campus}
-MODE=${MODE:-m1}
+MODE=${MODE:-final}
 if [ "$MODE" = final ]; then
     MENU_ERROR="Error: enter a number from 0 to 17."
 else
@@ -235,13 +235,21 @@ t M1 "Control for the previous test: same IDs without the duplicate line" testda
 t Final "Name search returns both same-name facilities, ignoring case and spaces" data "3\n  rOOm 101 \n0\n" \
     "F005 | Room 101 | Engineering Building | Classroom" \
     "F007 | Room 101 | Business Building | Classroom" \
+    "Matches: 2" \
+    "!Room 205"
+t Final "Partial name search matches every name containing the text, ignoring case" data "3\nROOM\n3\n  lab \n0\n" \
+    "F001 | Main Reading Room | Library | Library" \
+    "F005 | Room 101 | Engineering Building | Classroom" \
+    "F007 | Room 101 | Business Building | Classroom" \
+    "F009 | Room 205 | Science Building | Classroom" \
+    "Matches: 4" \
+    "F004 | Computer Lab A | Science Building | Computer Lab" \
+    "F006 | Computer Lab B | Engineering Building | Computer Lab" \
     "Matches: 2"
-t Final "Name search with no match; partial and double-spaced names do not match" data "3\nNo Such Room\n3\nRoom\n3\nRoom  101\n0\n" \
-    "No facilities found with name \"No Such Room\"." \
+t Final "Name search with no match; a double-spaced name does not match" data "3\nNo Such Room\n3\nRoom  101\n0\n" \
+    "No facilities found with a name containing \"No Such Room\"." \
     "Matches: 0" \
-    "No facilities found with name \"Room\"." \
-    "Matches: 0" \
-    "No facilities found with name \"Room  101\"." \
+    "No facilities found with a name containing \"Room  101\"." \
     "Matches: 0"
 t Final "Category search matches ignoring case; no match gives count zero" data "4\ncomputer LAB\n4\nCafeteria\n0\n" \
     "F004 | Computer Lab A | Science Building | Computer Lab" \
@@ -387,12 +395,14 @@ t Final "Traversals on an empty tree show a clear message" testdata/empty "12\n1
     "No departments are loaded." \
     "No departments are loaded."
 t Final "Department statistics: sample tree" data "15\n0\n" \
-    "Total departments: 7" "Leaf departments: 4" "Tree height: 2"
+    "Total departments: 7" "Leaf departments: 4" "Tree height: 2" "Maximum children: 2"
 t Final "Department statistics: root-only tree" testdata/rootonly "15\n0\n" \
-    "Total departments: 1" "Leaf departments: 1" "Tree height: 0"
+    "Total departments: 1" "Leaf departments: 1" "Tree height: 0" "Maximum children: 0"
 t Final "Department statistics: empty tree" testdata/empty "15\n0\n" \
     "No departments are loaded." \
-    "Total departments: 0" "Leaf departments: 0" "Tree height: N/A"
+    "Total departments: 0" "Leaf departments: 0" "Tree height: N/A" "Maximum children: 0"
+t Final "Department statistics: maximum children below the root" testdata/empty "9\nRoot\n9\nA\nRoot\n9\nB\nA\n9\nC\nA\n9\nD\nA\n15\n0\n" \
+    "Total departments: 5" "Leaf departments: 3" "Tree height: 2" "Maximum children: 3"
 t Final "Category report on the sample data" data "16\n0\n" \
     "Library | 2 | 20.0%" \
     "Tutoring Center | 1 | 10.0%" \

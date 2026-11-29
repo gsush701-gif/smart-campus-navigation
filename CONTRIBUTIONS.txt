@@ -26,8 +26,37 @@ Everyone is responsible for the shared work. Each item has one lead.
                              (rootonly, ties)
 
 INDIVIDUAL REFLECTIONS
-To be added for the Final submission: 3 to 5 sentences from each member on what
-they built, what they reviewed, and one bug they found and fixed.
+Sushil Gautam
+  I built the facility hash table and the ID, name and category searches, and
+  I also wrote the README and the Makefile. I reviewed Anish's pull request and
+  checked that the design document matched our code. One bug I fixed was that
+  after I changed name search to match partial names, the "no match" message
+  still talked about exact names, so I updated it and checked that "Room 101"
+  still returns two facilities.
+
+Anish Dahal
+  I built the campus graph, BFS reachability, shortest path, the connectivity
+  report, the file loader and the design document. I reviewed Vijay's pull
+  request for the Final menu, maximum children and tests, and checked that
+  everything worked correctly. One bug I fixed was that Windows line endings
+  left an extra \r character at the end of building names, which prevented
+  names from matching.
+
+Vijay Ram Sanvi Bhaskarla
+  I built the department tree, the three traversals, the department
+  statistics, the menu and the test script. I reviewed Sushil's pull request
+  for partial name search, the Makefile and the README, and checked that the
+  changes worked correctly. One bug I fixed was that the test script still
+  used the Milestone 1 menu after the Final menu became the default.
 
 CODE REVIEW
-To be added for the Final submission.
+Every Final change went through a GitHub pull request reviewed and approved by
+a teammate before it was merged:
+  Pull request #1 (Sushil: partial name search, Makefile, README)
+      reviewed and approved by Vijay Ram Sanvi Bhaskarla
+  Pull request #2 (Vijay: Final menu default, maximum children, tests)
+      reviewed and approved by Anish Dahal
+  Pull request #3 (Anish: design document updates)
+      reviewed and approved by Sushil Gautam
+The reviews and comments are on the pull requests at
+https://github.com/gsush701-gif/smart-campus-navigation/pulls?q=is:pr

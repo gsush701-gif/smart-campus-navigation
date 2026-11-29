@@ -29,7 +29,9 @@ FACILITY STORAGE
 FacilityDatabase keeps accepted records in a vector, in file order. The hash
 table maps each ID to its position in that vector, so each record is stored
 once. ID lookup searches only one chain. Name and category searches scan the
-vector, as the specification allows.
+vector, as the specification allows. Name search matches any name that
+contains the entered text, ignoring case, so both complete and partial names
+work; category search matches the complete category, ignoring case.
 
 GRAPH REPRESENTATION
 CampusGraph uses an adjacency list: a vector of building names and, for each
@@ -54,7 +56,8 @@ so a node can have any number of children. DepartmentTree owns the nodes and
 its destructor frees them children-first; copying is disabled to prevent a
 double free. Preorder and postorder are recursive, and level-order uses a
 queue. Siblings are visited in insertion order. One recursive pass computes
-the total, leaf count and height. Depth is found by following parent pointers.
+the total, leaf count, height and the largest number of children any one
+department has. Depth is found by following parent pointers.
 
 REPORTS
 FacilityDatabase keeps one count per distinct category, updated only when a
@@ -73,8 +76,8 @@ order: field count, empty fields, ID format, unknown reference, duplicate.
 MENU AND INPUT
 main.cpp reads every entry with getline and checks the whole line, so bad input
 cannot leave the stream in a failed state. End of input exits cleanly, which
-keeps scripted runs from looping forever. The default build uses the Milestone
-1 menu; compiling with -DFINAL_MENU selects the Final menu.
+keeps scripted runs from looping forever. The default build uses the Final
+menu; compiling with -DMILESTONE1_MENU selects the Milestone 1 menu.
 
 MAIN MODULES
 StringUtils, HashTable, Facility (Facility, FacilityDatabase), CampusGraph,
